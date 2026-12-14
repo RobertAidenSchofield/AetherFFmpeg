@@ -118,7 +118,7 @@ cp "$DAV1D_PREFIX/lib/libdav1d.a" "$PREFIX/lib/"
 # libass and what it renders with: not linked into FFmpeg (its `ass` decoder
 # yields event text without them), but used by the engine directly to draw
 # ASS/SSA subtitles. Same artifact, same merged library; the headers go
-# under aether_ffmpeg/ass/ with FFmpeg's.
+# under onda_ffmpeg/ass/ with FFmpeg's.
 "$SCRIPT_DIR/build-libass.sh" "$PLATFORM"
 for key in freetype fribidi harfbuzz libass; do
     ver="$(python3 -c "import json;print(json.load(open('$BUILD_DIR/versions.json'))['$key']['version'])")"

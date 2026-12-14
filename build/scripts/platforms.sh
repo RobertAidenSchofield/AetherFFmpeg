@@ -1,5 +1,5 @@
 #!/bin/bash
-# Platform definitions for AetherEngine binary builds.
+# Platform definitions for OndaEngine binary builds.
 # Each platform maps to: SDK name, clang -target triple, FFmpeg arch.
 #
 # Usage: source platforms.sh; platform_env <platform-id>

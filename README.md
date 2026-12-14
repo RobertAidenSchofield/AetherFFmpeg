@@ -1,7 +1,7 @@
 # AetherFFmpeg
 
 Prebuilt FFmpeg 9.0.1 (with dav1d 1.5.4, and libass 0.17.5 for subtitles) as a
-static `FFmpeg.xcframework` for AetherEngine, the playback engine in the Aether IPTV player. Each GitHub release
+static `FFmpeg.xcframework` for OndaEngine, the playback engine in the Onda IPTV player. Each GitHub release
 carries one `FFmpeg.xcframework.zip`, which Swift Package Manager downloads as a
 binary target.
 
@@ -12,9 +12,9 @@ binary target.
 - dav1d 1.5.4 from <https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/>,
   for software AV1 decoding.
 - libass 0.17.5 with FreeType 2.15.0, FriBidi 1.0.18 and HarfBuzz 15.1.0, for
-  drawing ASS/SSA subtitles. They are not linked into FFmpeg; AetherEngine calls
+  drawing ASS/SSA subtitles. They are not linked into FFmpeg; OndaEngine calls
   libass directly, and the libraries ship in the same merged `libffmpeg.a`, with
-  libass's headers under `aether_ffmpeg/ass/`. Every optional dependency is off
+  libass's headers under `onda_ffmpeg/ass/`. Every optional dependency is off
   (no fontconfig: fonts come from Core Text), and FreeType's HVF driver is off
   because it needs symbols the SDKs don't ship (`build/scripts/build-libass.sh`).
 - Two patches in `build/patches/`:
@@ -32,8 +32,9 @@ binary target.
 - Slices: macOS (arm64 + x86_64), iOS, tvOS and visionOS devices (arm64), and
   their simulators. Minimum versions are macOS 15, iOS/tvOS 18 and visionOS 2;
   see `build/scripts/platforms.sh`.
-- Headers live under `aether_ffmpeg/`. Small C shims named `aether_*` live in
-  `build/support/CFFmpegShim.h`.
+- Headers live under `onda_ffmpeg/`. Small C shims named `onda_*` live in
+  `build/support/CFFmpegShim.h`. Releases up to `ffmpeg-9.0.1-aether3`, from
+  before the engine was renamed, use `aether_ffmpeg/` and `aether_*`.
 
 ## Build it yourself
 
@@ -64,4 +65,4 @@ Engine tables are MIT from Microsoft (`licenses/harfbuzz-COPYING`,
 `licenses/harfbuzz-ms-use-COPYING`). FriBidi is LGPL-2.1-or-later
 (`licenses/fribidi-COPYING`). Nothing is GPL. This repository contains the corresponding source: the upstream tarballs it
 names, plus the patches and the build scripts. The build scripts are MIT, like
-AetherEngine.
+OndaEngine.

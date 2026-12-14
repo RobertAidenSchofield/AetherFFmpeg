@@ -15,13 +15,13 @@ rm -rf "$STAGE" && mkdir -p "$STAGE"
 
 stage_slice() { # stage_slice <name> <libdir> <includedir>
     local slice="$STAGE/$1"
-    # FFmpeg headers are nested under aether_ffmpeg/ and their includes rewritten,
+    # FFmpeg headers are nested under onda_ffmpeg/ and their includes rewritten,
     # so they can NEVER collide with another package shipping libav* headers at
     # the conventional paths (e.g. another engine embedding a different FFmpeg).
-    mkdir -p "$slice/Headers/aether_ffmpeg"
+    mkdir -p "$slice/Headers/onda_ffmpeg"
     libtool -static -o "$slice/libffmpeg.a" "$2"/lib*.a 2> >(grep -v 'has no symbols' >&2 || true)
-    cp -R "$3/" "$slice/Headers/aether_ffmpeg/"
-    python3 - "$slice/Headers/aether_ffmpeg" <<'PYEOF'
+    cp -R "$3/" "$slice/Headers/onda_ffmpeg/"
+    python3 - "$slice/Headers/onda_ffmpeg" <<'PYEOF'
 import os, re, sys
 root = sys.argv[1]
 pattern = re.compile(r'#\s*include\s*(["<])(libav(?:util|codec|format|filter|device)|libsw(?:scale|resample))/')
@@ -32,7 +32,7 @@ for dirpath, _, files in os.walk(root):
         path = os.path.join(dirpath, name)
         with open(path) as fh:
             text = fh.read()
-        rewritten = pattern.sub(lambda m: f'#include {m.group(1)}aether_ffmpeg/{m.group(2)}/', text)
+        rewritten = pattern.sub(lambda m: f'#include {m.group(1)}onda_ffmpeg/{m.group(2)}/', text)
         if rewritten != text:
             with open(path, 'w') as fh:
                 fh.write(rewritten)

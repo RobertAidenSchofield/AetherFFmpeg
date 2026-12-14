@@ -2,7 +2,7 @@
 # Build libass and the libraries it needs — FreeType, FriBidi, HarfBuzz — as
 # static libraries for one Apple platform slice. Called by build-ffmpeg.sh;
 # the libraries are merged into libffmpeg.a next to FFmpeg's own, and libass's
-# headers ship in the artifact under aether_ffmpeg/ass/.
+# headers ship in the artifact under onda_ffmpeg/ass/.
 #
 # Usage: build-libass.sh <platform-id>   (see platforms.sh for ids)
 #
